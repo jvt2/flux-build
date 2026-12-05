@@ -40,7 +40,53 @@
 <label>Stack, separated by commas<input name=stack maxlength=160 placeholder="Python, React, AWS"></label>
 <label>Time zone<input name=zone maxlength=48 placeholder="America/Lima"></label>
 <label>Availability<input name=availability maxlength=90 placeholder="Weekends after 10 am"></label>
-<label>LinkedIn profile slug after /in/<input name=linkedin maxlength=90 pattern="[a-zA-Z0-9_\-]+" placeholder="your-handle"></label>
+<!-- Replace the existing LinkedIn field inside the Edit Profile form -->
+
+<label for="linkedin">LinkedIn profile</label>
+<input
+  type="url"
+  id="linkedinUrl"
+  placeholder="https://www.linkedin.com/in/your-profile"
+  autocomplete="url"
+  maxlength="200"
+/>
+
+<input type="hidden" id="linkedin" name="linkedin" />
+
+<script>
+  const linkedinUrl = document.getElementById("linkedinUrl");
+  const linkedinField = document.getElementById("linkedin");
+
+  function syncLinkedIn() {
+    const value = linkedinUrl.value.trim();
+
+    if (!value) {
+      linkedinField.value = "";
+      linkedinUrl.setCustomValidity("");
+      return;
+    }
+
+    const match = value.match(
+      /^https?:\/\/(?:[a-z]{2,3}\.)?linkedin\.com\/in\/([a-zA-Z0-9_-]{1,90})\/?(?:[?#].*)?$/i
+    );
+
+    linkedinUrl.setCustomValidity(
+      match ? "" : "Please enter a valid LinkedIn profile URL."
+    );
+
+    linkedinField.value = match ? match[1] : "";
+  }
+
+  linkedinUrl.addEventListener("input", syncLinkedIn);
+
+  document.getElementById("edit").addEventListener("click", () => {
+    linkedinUrl.value = linkedinField.value
+      ? `https://www.linkedin.com/in/${linkedinField.value}/`
+      : "";
+
+    linkedinUrl.setCustomValidity("");
+  });
+</script>
 <label><input id=listed type=checkbox style="display:inline;width:auto;margin-right:10px">List me in Discover Builders</label>
 <p class=sub>Other listed participants can see these fields, your handle, skill, language, team availability and your GitHub username if matching is enabled. Captains can invite you if you’re looking for teammates. Your city and email stay out of the directory. Uncheck to leave.</p></details>
 <button class=cta>Save registration</button><button type=button id=cancelEdit hidden style="background:none;text-decoration:underline">Cancel edits</button></form><aside><small>Flux Build 01 / Your preview</small><div id=profile><h3 id=who></h3><p id=bio></p></div><div id=matches></div></aside></div></section>
