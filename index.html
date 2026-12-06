@@ -56,35 +56,44 @@ section{padding:90px 0;border-bottom:1px solid var(--line)}section h2{font-size:
 <p>Introduce your product to engineers across Latin America, see how teams use it, or meet builders who could be a fit for your next hire.</p>
 <p>Ask for the sponsorship deck or request a 20-minute call with Jose to explore your options.</p>
 <a href="mailto:jose@flux-recruiting.co">jose@flux-recruiting.co</a></div>
-<form id="partner-form" action="mailto:jose@flux-recruiting.co" method="post" enctype="text/plain">
+<form id="partner-form" method="post">
 <label>Your name<input name="contact" autocomplete="name" required maxlength="70" pattern=".*\S.*"></label>
 <label>Company<input name="company" autocomplete="organization" required maxlength="90" pattern=".*\S.*"></label>
 <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
 <label>How can we help?<select name="request"><option>Send me sponsorship information</option><option>Request a 20-minute call</option><option>Send information and arrange a call</option></select></label>
 <label>Message (optional)<textarea name="message" rows="3" maxlength="350" placeholder="Your goals, questions or preferred times and time zone"></textarea></label>
-<div class="choices"><button class="cta" type="submit">Open email draft <span aria-hidden="true">→</span></button><button class="copy" type="button">Copy inquiry</button></div>
-<p class="note">Review and send the draft in your email app. If you request a call, Jose will reply to agree on a time.</p>
-<div role="status"></div><label hidden>Copy this message<textarea readonly rows="6"></textarea></label>
+<input type="text" name="website" hidden tabindex="-1" autocomplete="off">
+<div class="choices"><button class="cta" type="submit" disabled>Send message →</button></div>
+<p class="note">Flux Recruiting will use your details to respond to your inquiry. If you request a call, Jose will email you to agree on a time.</p>
+<div role="status" aria-live="polite"></div>
 </form></section>
 <script>
 (()=>{
-const form=document.getElementById('partner-form'),status=form.querySelector('[role=status]'),fallback=form.querySelector('textarea[readonly]');
-function draft(){
- const d=new FormData(form),read=k=>d.get(k).trim();
- return 'Hi Jose,\n\n'+'I’m interested in partnering with Flux Build 01. '+['Please send me the sponsorship details.','Could we arrange a 20-minute call?','Please send me the sponsorship details and suggest a time for a 20-minute call.'][form.elements.request.selectedIndex]+'\n\nName: '+read('contact')+'\nCompany: '+read('company')+'\nEmail: '+read('email')+'\n\n'+read('message');
-}
-form.addEventListener('input',()=>{status.textContent='';fallback.parentElement.hidden=true});
-form.addEventListener('submit',e=>{
+const form=document.getElementById('partner-form'),status=form.querySelector('[role=status]'),button=form.querySelector('button');
+let id,busy=false;
+form.oninput=()=>{if(!busy){id=null;status.textContent=''}};
+form.onsubmit=async e=>{
  e.preventDefault();
- status.textContent='If your email app did not open, copy your inquiry and email it to jose@flux-recruiting.co.';
- location.href=form.action+'?subject='+encodeURIComponent('Flux Build 01 | '+form.elements.request.value)+'&body='+encodeURIComponent(draft());
-});
-form.querySelector('.copy').onclick=async()=>{
- if(!form.reportValidity())return;
- const body=draft();
- try{await navigator.clipboard.writeText(body);status.textContent='Inquiry copied. Paste it into an email to jose@flux-recruiting.co and send.'}
- catch{fallback.value=body;fallback.parentElement.hidden=false;fallback.select();status.textContent='Copy the selected message and email it to jose@flux-recruiting.co.'}
+ if(busy)return;
+ const data=Object.fromEntries(new FormData(form));
+ for(const k in data)data[k]=data[k].trim();
+ data.topic=form.elements.request.selectedIndex;
+ delete data.request;
+ busy=true;
+ const fields=Array.from(form.elements);
+ fields.forEach(el=>el.disabled=true);
+ button.textContent='Sending…';status.textContent='';
+ try{
+ data.id=id||(id=crypto.randomUUID());
+ const r=await fetch(window.FLUX.url+'/functions/v1/sponsor-inquiry',{method:'POST',headers:{'Content-Type':'application/json',apikey:window.FLUX.key},body:JSON.stringify(data),signal:AbortSignal.timeout(16000)});
+ if(r.status===429){status.textContent='Please wait a minute before trying again.';return}
+ if(!r.ok||(await r.json()).ok!==true)throw Error();
+ form.reset();id=null;
+ status.textContent=data.topic?'Message sent. Jose will email you to arrange a time.':'Message sent. Jose will follow up with sponsorship details.';
+ }catch{status.textContent='We couldn’t confirm your message was sent. Please retry or email jose@flux-recruiting.co.'}
+ finally{busy=false;fields.forEach(el=>el.disabled=false);button.textContent='Send message →'}
 };
+button.disabled=false;
 })();
 </script>
 <section class=last><small>Flux Build 01</small><h2>Who will you build with?</h2><a class=cta href="./dashboard.html">Register free <span>→</span></a></section></main>
