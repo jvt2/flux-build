@@ -87,7 +87,7 @@ form.onsubmit=async e=>{
  try{
  data.id=id||(id=crypto.randomUUID());
  phase='network';
- const r=await fetch(window.FLUX.url+'/functions/v1/sponsor-inquiry',{method:'POST',headers:{'Content-Type':'application/json',apikey:window.FLUX.key},body:JSON.stringify(data),signal:AbortSignal.timeout(16000)});
+ const r=await fetch(window.FLUX.url+'/functions/v1/quick-handler',{method:'POST',headers:{'Content-Type':'application/json',apikey:window.FLUX.key},body:JSON.stringify(data),signal:AbortSignal.timeout(16000)});
  http=r.status;phase='response';
  const result=await r.json().catch(()=>null);
  if(/^[a-f0-9-]{36}$/i.test(result?.requestId))ref=result.requestId;
