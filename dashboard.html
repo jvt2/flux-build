@@ -25,7 +25,7 @@
 #join{padding-top:46px}#join.active{padding-top:20px}.panel:has(#auth:not([hidden])) aside{display:none}.panel:has(#auth:not([hidden])){display:block;max-width:540px}#desk .teamBox{background:linear-gradient(118deg,#252037,#1b1b20 68%);padding:clamp(18px,3vw,38px);border:1px solid #51486a;border-radius:22px;margin:22px 0}#desk .teamBox p{font-size:16px;margin:10px 0 18px}#teamBody{display:grid;grid-template-columns:1fr 1fr;gap:26px}#teamBody>div{min-width:0}#desk .primary{background:#ceff62;color:#101013;border:0;font-weight:bold}#desk .primary:hover{background:white}.seat{border-bottom:1px solid #50495f;padding:14px 0;display:flex;gap:14px;align-items:center}.seat b{color:#ceff62;font:14px monospace}.seat span{margin-left:auto;text-align:right;font-size:14px;color:#cec3ed}#teamMsg{color:#ceff62}#desk .tools{display:flex;flex-wrap:wrap}#teamBody input{font-size:16px}#desk .teamBox h3{margin-top:10px}#desk .teamBox small{line-height:1.6}#desk button:disabled{opacity:.45}#desk .tools button{margin-right:8px}
 @media(max-width:760px){#teamBody{grid-template-columns:1fr}header nav a[href="#schedule"]{display:none}#desk .tools button{font-size:13px;padding:10px}}
 </style>
-<div class=teamBox hidden id=inbox></div><div class=teamBox id=teamPanel><small>Flux Build 01 / Team space</small><div id=teamBody></div><p id=teamMsg role=status></p><button id=syncTeam>Refresh team</button></div>
+<div class=teamBox hidden id=inbox></div><section class=teamBox id=buildKit></section><div class=teamBox id=teamPanel><small>Flux Build 01 / Team space</small><div id=teamBody></div><p id=teamMsg role=status></p><button id=syncTeam>Refresh team</button></div>
 <div id=lineup></div></div>
 <div id=control hidden><span class=tag>Private / Organizer</span><h2>Registration overview</h2><p>Current profiles · All dates in UTC</p>
 <div class=tiles><div class=tile><small>Total builders</small><h3 id=total></h3></div><div class=tile><small>Open to matching</small><h3 id=openCount></h3></div><div class=tile><small>Joined in 7 days</small><h3 id=week></h3></div></div>
@@ -182,6 +182,45 @@ let busy=false;
 function part(parent,tag,txt,cls=''){let e=document.createElement(tag);e.textContent=txt;e.className=cls;parent.append(e);return e}
 function btn(p,label,fn,cls=''){let b=part(p,'button',label,cls);b.onclick=fn;return b}
 function clearInvite(){pending='';history.replaceState(null,'',location.pathname+location.search)}
+function renderBuildKit(member){
+ const panel=$('buildKit');
+ panel.replaceChildren();
+ part(panel,'small','FLUX BUILD 01   /   48 HOURS   /   8 GB');
+ part(panel,'h3','Team checklist');
+ const link=part(panel,'a','Download challenge kit ↓  ZIP');
+ link.href='./Flux-Build-01.zip';link.download='Flux-Build-01.zip';
+ link.style.cssText='display:inline-block;background:#a8e1ff;color:#112940;border-radius:12px;padding:12px 16px;font-weight:700;margin:8px 0';
+ part(panel,'p','Start with README.md. The local API and starter use Python 3.10+. Choose your own local open-source model.');
+ const labels=['Download and extract the kit','Agree on roles and create a repository','Run the mock API and starter','Document the local model and license','Test 20 cases on CPU within 8 GB','Prepare the README, diagram and three-minute demo'];
+ const status=part(panel,'p','');status.setAttribute('role','status');
+ const meter=part(panel,'progress','');meter.max=labels.length;meter.value=0;meter.setAttribute('aria-label','Team progress');meter.style.cssText='width:100%;accent-color:#55addd';
+ const group=part(panel,'div','');
+ const inputs=labels.map((txt,i)=>{
+  const l=part(group,'label','');l.style.cssText='display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #8ea6bd40;cursor:pointer;text-transform:none;letter-spacing:normal';
+  const c=part(l,'input','');c.type='checkbox';c.disabled=true;c.style.cssText='width:19px;height:19px;flex:none;margin:0;accent-color:#318dd4';
+  part(l,'span',txt);c.onchange=()=>sync({task:i,done:c.checked,expected:teamId});return c;
+ });
+ let teamId,flags=0;
+ if(!member){status.textContent='Create or join a team below to save shared progress. Solo builders can create a team of one.';return}
+ const refreshButton=btn(panel,'Refresh progress',()=>sync({}));
+ async function sync(args){
+  refreshButton.disabled=true;inputs.forEach(c=>c.disabled=true);
+  status.textContent=args.task==null?'Loading team progress…':'Saving…';
+  try{
+   const result=await api('/rest/v1/rpc/build01_tasks',args);
+   if(!result?.team||!Number.isInteger(result.flags))throw Error();
+   teamId=result.team;flags=result.flags;
+   inputs.forEach((c,i)=>{c.checked=!!(flags&(1<<i));c.disabled=false});
+   meter.value=inputs.filter(c=>c.checked).length;
+   status.textContent=meter.value+' of 6 complete · Shared with your team';
+  }catch{
+   inputs.forEach((c,i)=>c.checked=!!(flags&(1<<i)));
+   status.textContent='Could not confirm progress. Refresh your team and try again.';
+  }finally{refreshButton.disabled=false}
+ }
+ sync({});
+}
+
 async function team(op='status',arg=''){
  if(busy)return;busy=true;note.textContent='Updating team…';box.inert=true;
  try{
@@ -189,7 +228,7 @@ async function team(op='status',arg=''){
  let r=await call(op,arg);
  if(r.error){note.textContent=r.error;return}
  if(op==='accept')clearInvite();
- box.replaceChildren();note.textContent='';
+ box.replaceChildren();note.textContent='';renderBuildKit(!!r.name);
  let left=part(box,'div',''),right=part(box,'div','');
  $('remove').disabled=!!r.name;$('remove').title=r.name?'Leave your team before removing registration.':'';
  $('teamTitle').textContent=r.name||profile.team;
