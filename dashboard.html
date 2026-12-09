@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#101013;color:#faf9f6;font:17px Arial,sans-serif}a{color:inherit;text-decoration:none}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between}header,main,footer{width:88%;max-width:1380px;margin:auto}header{height:88px;border-bottom:1px solid #353539;position:relative;z-index:2}nav{gap:36px;font-size:15px}a:hover,summary:hover{color:#ccff60}.brand{font-size:25px;font-weight:700;letter-spacing:-1.5px}.logo{display:inline-block;width:33px;height:23px;transform:skew(-24deg);background:repeating-linear-gradient(90deg,#ceff62 0 8px,transparent 8px 12px);margin-right:10px;vertical-align:-2px}.tag,small{font:12px monospace;letter-spacing:1.4px;text-transform:uppercase}.tag{color:#ceff62}.hero{position:relative;isolation:isolate;overflow:hidden}.lead{width:88%;max-width:1380px;margin:auto;padding:clamp(78px,8vw,140px) 0 8vw}canvas{position:absolute;right:-2%;top:50%;transform:translateY(-50%);width:55%;aspect-ratio:1;z-index:-1}h1,h2,h3,p{margin:0}h1{font-size:clamp(90px,12vw,190px);letter-spacing:-.092em;line-height:.9;margin:34px 0 27px -0.055em}sup{font:normal .19em monospace;vertical-align:top;display:inline-block;margin:1% 0 0 1.5%;letter-spacing:-.07em;color:#ceff62}.lead p{font-size:clamp(18px,1.55vw,25px);max-width:min(44%,550px);line-height:1.45;color:#c6c5cb;letter-spacing:-.025em}.cta{background:#ceff62;color:#111;padding:19px 24px;display:inline-flex;gap:35px;border-radius:40px;font-weight:bold;margin-top:34px}.cta:hover{background:white;color:#111}.row{border-block:1px solid #414146;padding:27px 0;gap:16px}.row b{color:#b299ff}section{padding:82px 0;border-bottom:1px solid #414146}h2{font-size:clamp(40px,5.3vw,86px);line-height:1;letter-spacing:-.068em;margin:22px 0 35px}section p,details li{max-width:680px;color:#c6c5cb;line-height:1.65}details{border-top:1px solid #39393f;padding:23px 0}summary{cursor:pointer;list-style:none;font-size:22px;letter-spacing:-.04em}summary:after{content:'+';float:right;color:#ceff62}details[open] summary:after{content:'−'}details p{padding-top:16px}.brief{margin-top:32px;border:1px solid #575161;padding:24px;border-radius:14px;background:#201c2b}.days{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}h3{margin:18px 0 10px;font-size:26px;letter-spacing:-1px}small{color:#c0a9ff}footer{padding:40px 0;gap:20px}footer a{font-size:15px}
 @media(max-width:760px){header{height:68px}nav{gap:16px;font-size:14px}.brand{font-size:20px}.logo{width:21px;height:17px}header>.tag{display:none}.lead{padding:55px 0 0}.lead p{max-width:100%}h1{font-size:18vw;margin:22px 0}.hero{display:flex;flex-direction:column}canvas{position:relative;order:2;transform:none;width:110%;margin:-10% -5% -9%;right:auto}.days{grid-template-columns:1fr}.row{display:grid;grid-template-columns:1fr 1fr}.row b{display:none}section{padding:52px 0}summary{font-size:19px}small,.tag{font-size:10px}footer{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+#community{margin:22px 0;padding:24px;border:1px solid #52505f;border-radius:20px;background:#19191f;color:white}#community a{display:inline-block;background:#c9ff63;color:#101015;padding:12px 20px;border-radius:30px;font-weight:bold}#community label{display:flex;align-items:center;gap:10px;margin:10px 0;color:#ddd}#community input{width:18px;height:18px;margin:0;accent-color:#c9ff63}#community summary{cursor:pointer;margin-top:18px}</style>
 <header><a class=brand href="./index.html"><i class=logo></i>Flux Recruiting</a><nav><a href="./index.html#challenge">Challenge</a><a href="#join">Sign in</a><a href="./index.html#schedule">Schedule</a><a href="./index.html#faq">FAQ</a></nav><span class=tag>● &nbsp; Dates coming soon</span></header>
 <main><style>
 #join{scroll-margin-top:12px}.panel{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;align-items:start;margin-top:32px}form,aside{border:1px solid #49464f;background:#19191f;border-radius:22px;padding:clamp(18px,3vw,42px);min-width:0}aside{background:linear-gradient(140deg,#332753,#1a1724)}input,select,button{font:inherit;color:inherit;min-width:0}input,select{display:block;width:100%;background:#101013;border:1px solid #55535e;padding:13px;border-radius:9px;margin:8px 0 19px}label{font-size:15px}button{cursor:pointer;border:0}button.cta{margin:5px 0 16px;font-size:16px}.sub{font-size:14px;line-height:1.5}#profile{overflow-wrap:anywhere}#profile h3{font-size:34px}.person{display:block;text-align:left;border:1px solid #60547e;padding:16px;background:#171521;width:100%;border-radius:14px;margin:12px 0;line-height:1.5}.person:hover,.person[aria-pressed=true]{border-color:#ceff62}.person span{color:#c8bbef;font-size:14px;display:block}#clear{background:none;text-decoration:underline;font-size:14px;padding:8px}#matches{margin-top:26px}textarea{background:#15141b;color:white;font:inherit;width:100%;height:155px;border:1px solid #756697;border-radius:12px;padding:12px;margin-top:10px}#status{color:#ceff62} @media(max-width:400px){nav{gap:9px;font-size:12px}.brand{font-size:17px}}@media(max-width:850px){.panel{grid-template-columns:1fr}nav a:first-child{display:none}}
@@ -18,6 +18,9 @@
 <div id=desk hidden>
 <div class=tools><button id=mine>My dashboard</button><button id=teamJump>My team</button><a href="builders.html">Discover builders</a><button id=admin hidden>Organizer</button></div>
 <div id=personal><span class=tag>● Registered / Flux Build 01</span><h2 id=greeting></h2><p id=subtitle></p>
+<div id="community"><small>FLUX BUILD 01 / COMMUNITY</small><h3>Meet the builders on Slack</h3><p>Introduce yourself in #fb01-intros-and-teams, find teammates and get updates in #fb01-announcements.</p>
+<a id="slackJoin" hidden style="display:none" target="_blank" rel="noopener noreferrer">Join Slack ↗</a><span id="slackStatus" role="status"></span>
+<details open><summary id="prepTitle">Get ready to build</summary><div id="prepList"></div><small>Check off each step yourself. Progress is saved on this browser.</small></details></div>
 <div class=tiles><div class=tile><small>01 / Profile</small><h3 id=specialty></h3><p id=place></p><button id=edit>Edit profile</button></div>
 <div class=tile><small>02 / Team</small><h3 id=teamTitle></h3><p id=privacy></p><button id=find></button></div>
 <div class=tile><small>03 / Challenge</small><h3>AI support agent</h3><p>Explore a tricky payment ticket before kickoff.</p><a href="./index.html#challenge">Read the brief ↗</a></div></div>
@@ -125,7 +128,7 @@ bind(auth,async()=>{
  if(!token){let s=await api('/auth/v1/verify',{email,token:$('code').value.trim(),type:'email'});$('again').hidden=true;remember(s)}
  await enter()
 });
-bind(f,async()=>{if(!token)return;syncLinkedIn();if(!linkedinUrl.reportValidity())return;let d=Object.fromEntries(new FormData(f));d.listed=$('listed').checked;d.visible=$('visible').checked;if(!d.visible)d.github=null;d.id=uid;await api(table,d);$('remove').hidden=false;msg.textContent=d.visible?'Registered. Your profile is discoverable.':'Registered. Your profile is private.';await dashboard(d);msg.scrollIntoView({block:'center'})});
+bind(f,async()=>{if(!token)return;syncLinkedIn();if(!linkedinUrl.reportValidity())return;let d=Object.fromEntries(new FormData(f));d.listed=$('listed').checked;d.visible=$('visible').checked;if(!d.visible)d.github=null;d.id=uid;await api(table,d);$('remove').hidden=false;msg.textContent=d.visible?'Registered. Your profile is discoverable.':'Registered. Your profile is private.';await dashboard(d);$("community").scrollIntoView({block:'center'})});
 $('remove').onclick=async()=>{if(confirm('Remove your event profile and leave matching? Your sign-in account will remain.'))try{await api(table+'?id=eq.'+uid,null,'DELETE');f.reset();preview();profile=null;box.replaceChildren();desk.hidden=true;join.classList.remove('active');$('cancelEdit').hidden=true;$('remove').hidden=true;view();$('records').replaceChildren();roster=[];document.querySelector('nav a[href="#join"]').textContent='Join';msg.textContent='Registration removed.'}catch(e){msg.textContent=e.message}};
 $('out').onclick=async()=>{try{await api('/auth/v1/logout?scope=local',{})}finally{forget();location.replace("./index.html")}};
 const join=$('join'),desk=$('desk'),sessionKey='fluxBuildAccess';
@@ -152,7 +155,28 @@ async function loadAdmin(){
  catch{if(!$('control').hidden)msg.textContent='Roster unavailable. Check organizer access or reconnect.';roster=[];paint();$('admin').hidden=true;view()}
 }
 function fill(row){linkedinUrl.value=row.linkedin?'https://www.linkedin.com/in/'+row.linkedin+'/':'';linkedinUrl.setCustomValidity('');for(let k of ['handle','city','skill','team','need','lang','github','country','position_title','experience','stack','zone','availability','linkedin'])f.elements[k].value=row[k]||'';$('listed').checked=!!row.listed;$('visible').checked=row.visible;preview()}
+async function communitySetup(){
+ const who=uid, link=$('slackJoin'), status=$('slackStatus'),list=$('prepList');
+ link.removeAttribute('href');link.hidden=true;link.style.display='none';status.textContent='Getting your invitation…';
+ list.replaceChildren();
+ const steps=['Join Slack','Introduce yourself in Slack','Find a team or decide to build solo','Download the starter pack','Test your local AI setup'];
+ const count=()=>{$('prepTitle').textContent='Get ready to build · '+list.querySelectorAll('input:checked').length+' of '+steps.length};
+ steps.forEach((step,i)=>{
+ const key='fb01:prep:'+who+':'+i,l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';
+ try{c.checked=localStorage.getItem(key)==='yes'}catch{}
+ c.onchange=()=>{try{localStorage.setItem(key,c.checked?'yes':'no')}catch{}count()};
+ l.append(c,step);list.append(l)
+ });count();
+ try{
+ const rows=await api('/rest/v1/fb01_slack?select=invite&limit=1',null,'GET');
+ if(who!==uid||!token)return;
+ const u=new URL(rows[0].invite);
+ if(u.origin!=='https://join.slack.com'||!u.pathname.startsWith('/t/fluxrecruiting/shared_invite/'))throw Error();
+ link.href=u.href;link.hidden=false;link.style.display='inline-block';status.textContent=' Invitation expired? Contact jose@flux-recruiting.co.';
+ }catch{status.textContent='Need an invitation? Email jose@flux-recruiting.co.'}
+}
 async function dashboard(row){
+ communitySetup();
  profile=row;fill(row);$('remove').hidden=false;desk.hidden=false;join.classList.add('active');view();
  document.querySelector('nav a[href="#join"]').textContent='Dashboard';
  $('greeting').textContent='Welcome, '+row.handle;$('subtitle').textContent='Your registration is saved. Event dates are coming soon.';
