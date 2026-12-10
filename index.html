@@ -42,6 +42,7 @@ section{padding:90px 0;border-bottom:1px solid var(--line)}section h2{font-size:
 .cta em.t{font-style:normal}.date .when{color:#e9e8f0;font-weight:bold}
 .gets{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px;font-size:15px;color:#cfcdd9}.gets li:before{content:'→';color:var(--lime);margin-right:10px}
 footer a+a{margin-left:0}
+.follow{width:88%;max-width:1200px;margin:48px auto 72px;padding:28px 32px;border:1px solid #2e2d38;border-radius:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}.follow p{margin:0;color:#cfcdd9;font-size:17px;max-width:520px}.followBtns{display:flex;flex-wrap:wrap;gap:10px}.followBtns a{display:inline-flex;align-items:center;gap:6px;padding:12px 18px;border-radius:30px;border:1px solid #4a4857;color:#e9e8f0;text-decoration:none;font-weight:bold;font-size:14px}.followBtns a:hover{border-color:var(--lime);color:var(--lime)}@media(max-width:760px){.follow{padding:22px}.followBtns a{width:100%;justify-content:center}}
 @media(max-width:760px){.langs{margin-right:8px;gap:3px}.langs button{padding:5px 6px;font-size:10px}header>a:first-child{white-space:nowrap;font-size:16px}header>a:first-child img{width:22px;height:auto}.signin{white-space:nowrap;padding:8px 12px!important;font-size:13px!important}}
 </style>
 <main><div class=hero>
@@ -125,8 +126,8 @@ form.onsubmit=async e=>{
 button.disabled=false;
 })();
 </script>
-<section class=last><small>Flux Build 01 · <span data-i18n=dateShort>Feb 26–28, 2027</span></small><h2 data-i18n=lastH>Who will you build with?</h2><a class=cta href="./dashboard.html"><em class=t data-i18n=cta>Register free</em> <span>→</span></a></section></main>
-<footer><a href="https://www.linkedin.com/company/flux-2/">Flux Recruiting →</a><a href="https://www.naturalearthdata.com/">Map data · Natural Earth</a><a href="./terms.html" data-i18n=terms>Terms &amp; code of conduct</a><a href="./privacy.html" data-i18n=privacy>Privacy</a><a href="#">Back to top ↑</a></footer></div>
+<section class=last><small>Flux Build 01 · <span data-i18n=dateShort>Feb 26–28, 2027</span></small><h2 data-i18n=lastH>Who will you build with?</h2><a class=cta href="./dashboard.html"><em class=t data-i18n=cta>Register free</em> <span>→</span></a></section><section class=follow aria-label="Follow Flux Recruiting"><p data-i18n=followP>Not ready to register? Follow along for challenge tips, judge announcements and LATAM hiring trends.</p><div class=followBtns><a href="https://www.linkedin.com/company/flux-2/" target=_blank rel="noopener noreferrer"><span data-i18n=followLi>Follow Flux Recruiting on LinkedIn</span> ↗</a><a href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7269790206256447489" target=_blank rel="noopener noreferrer"><span data-i18n=followNl>Subscribe to the newsletter</span> ↗</a></div></section></main>
+<footer><a href="https://www.linkedin.com/company/flux-2/">Flux Recruiting →</a><a href="https://www.naturalearthdata.com/">Map data · Natural Earth</a><a href="https://www.linkedin.com/company/flux-2/" target=_blank rel="noopener noreferrer">LinkedIn</a><a href="./terms.html" data-i18n=terms>Terms &amp; code of conduct</a><a href="./privacy.html" data-i18n=privacy>Privacy</a><a href="#">Back to top ↑</a></footer></div>
 <script>
 /* Flux Build 01 · first-touch attribution. Saved on this browser only; sent with the profile when the builder registers. */
 (function(){try{
@@ -143,7 +144,7 @@ const FB01_COPY={
   get1:'Un proyecto real para tu portafolio',get2:'Demo Day ante jueces senior de ingeniería',get3:'Presentaciones opcionales a startups que están contratando',
   s1k:'Ventana',s1v:'48 horas',s2k:'Límite de memoria',s3k:'Equipos',s3v:'1–4 personas',s4k:'Inscripción',s4v:'Gratis',
   chK:'01 / El reto',chH:'¿Emitirías el reembolso?',chP:'Construye un agente de soporte con IA que lea un ticket, consulte la documentación y revise registros simulados. Muestra qué puede verificar, qué le dice al cliente y cuándo pasa el caso a una persona.',
-  lastH:'¿Con quién vas a construir?',terms:'Términos y código de conducta',privacy:'Privacidad'},
+  lastH:'¿Con quién vas a construir?',followP:'¿Aún no te registras? Síguenos para tips del reto, anuncios de jueces y tendencias de contratación en LATAM.',followLi:'Sigue a Flux Recruiting en LinkedIn',followNl:'Suscríbete al newsletter',terms:'Términos y código de conducta',privacy:'Privacidad'},
  pt:{navMap:'Mapa',navChallenge:'Desafio',navSchedule:'Agenda',navPartner:'Seja parceiro',signin:'Entrar →',
   eyebrow:'LATAM  /  Hackathon virtual de IA',headline:'O que você consegue construir com 8 GB de RAM?',
   lede:'48 horas. Um agente de IA. 8 GB de RAM. Construa um agente de suporte com modelos open-source rodando no seu próprio notebook, sem GPU, e apresente para engenheiros seniores de toda a região.',
@@ -151,7 +152,7 @@ const FB01_COPY={
   get1:'Um projeto real para o seu portfólio',get2:'Demo Day com jurados seniores de engenharia',get3:'Apresentações opcionais a startups que estão contratando',
   s1k:'Janela',s1v:'48 horas',s2k:'Limite de memória',s3k:'Times',s3v:'1–4 pessoas',s4k:'Inscrição',s4v:'Grátis',
   chK:'01 / O desafio',chH:'Você faria o reembolso?',chP:'Construa um agente de suporte com IA que leia um ticket, consulte a documentação e analise logs simulados. Mostre o que ele consegue verificar, o que diz ao cliente e quando passa o caso para uma pessoa.',
-  lastH:'Com quem você vai construir?',terms:'Termos e código de conduta',privacy:'Privacidade'},
+  lastH:'Com quem você vai construir?',followP:'Ainda não vai se inscrever? Acompanhe dicas do desafio, anúncios de jurados e tendências de contratação na América Latina.',followLi:'Siga a Flux Recruiting no LinkedIn',followNl:'Assine a newsletter',terms:'Termos e código de conduta',privacy:'Privacidade'},
  en:{}
 };
 function fb01Lang(l){
